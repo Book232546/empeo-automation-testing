@@ -1,0 +1,1136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.2 (Python 3.10.0 on win32)" generated="2026-06-15T18:11:51.866816" rpa="false" schemaversion="5">
+<suite id="s1" name="04 TC E2E End To End" source="C:\Users\book4\OneDrive\เดสก์ท็อป\Learn\empeo-automation\tests\04_TC_E2E_End_To_End.robot">
+<test id="s1-t1" name="TC-E2E-001 Full Flow สมัครสมาชิกโดยไม่ใช้ Promo Code" line="15">
+<kw name="Open Empeo Registration" owner="keywords" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-06-15T18:11:52.243748" level="INFO">Opening browser 'chrome' to base url 'https://portal.uat.gofive.co.th/Register/empeo'.</msg>
+<arg>${BASE_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-06-15T18:11:52.242744" elapsed="4.151821"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-06-15T18:11:56.394565" elapsed="0.032500"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${BTN_SUBMIT}</arg>
+<arg>timeout=${DEFAULT_TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-06-15T18:11:56.427065" elapsed="0.051883"/>
+</kw>
+<doc>เปิด browser และไปหน้า Register</doc>
+<status status="PASS" start="2026-06-15T18:11:52.241746" elapsed="4.237202"/>
+</kw>
+<kw name="Generate Random String" owner="String">
+<msg time="2026-06-15T18:11:56.479945" level="INFO">${random} = GSJdZ7WD</msg>
+<var>${random}</var>
+<arg>8</arg>
+<doc>Generates a string with a desired ``length`` from the given ``chars``.</doc>
+<status status="PASS" start="2026-06-15T18:11:56.478948" elapsed="0.000997"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-06-15T18:11:56.479945" level="INFO">${company} = Auto Company GSJdZ7WD</msg>
+<var>${company}</var>
+<arg>Auto Company ${random}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-06-15T18:11:56.479945" elapsed="0.000997"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-06-15T18:11:56.480942" level="INFO">${email} = autotest_GSJdZ7WD@gmail.com</msg>
+<var>${email}</var>
+<arg>autotest_${random}@gmail.com</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-06-15T18:11:56.480942" elapsed="0.000000"/>
+</kw>
+<kw name="Fill Registration Form" owner="keywords">
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Select Non Registered Company" owner="keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${RADIO_NON_REGISTERED}</arg>
+<arg>timeout=${DEFAULT_TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T18:11:56.483935" elapsed="0.016686"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-15T18:11:56.500621" level="INFO">Clicking element 'xpath=//input[@type='radio' and @value='false']'.</msg>
+<arg>${RADIO_NON_REGISTERED}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:11:56.500621" elapsed="0.086246"/>
+</kw>
+<doc>คลิก Radio "อื่นๆ"</doc>
+<status status="PASS" start="2026-06-15T18:11:56.482937" elapsed="0.103930"/>
+</kw>
+<arg>${use_non_registered}</arg>
+<arg>Select Non Registered Company</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-06-15T18:11:56.482937" elapsed="0.103930"/>
+</kw>
+<kw name="Enter Company Name" owner="keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${INPUT_COMPANY}</arg>
+<arg>timeout=${DEFAULT_TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T18:11:56.587863" elapsed="0.022642"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${INPUT_COMPANY}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:11:56.610505" elapsed="0.030919"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T18:11:56.641424" level="INFO">Typing text 'Auto Company GSJdZ7WD' into text field 'css=[data-testid="input_textfield_input_register_company_name"]'.</msg>
+<arg>${INPUT_COMPANY}</arg>
+<arg>${company}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:11:56.641424" elapsed="0.103120"/>
+</kw>
+<arg>${company}</arg>
+<doc>กรอกชื่อบริษัท / เลขภาษี</doc>
+<status status="PASS" start="2026-06-15T18:11:56.586867" elapsed="0.157677"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Select Business Type" owner="keywords">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-15T18:11:56.748531" level="INFO">Clicking element 'xpath=//div[contains(@class,'go5-dropdown-input-selection')][.//div[contains(text(),'ประเภทธุรกิจ')]]'.</msg>
+<arg>${DROPDOWN_BUSINESS_TYPE_TRIGGER}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:11:56.748531" elapsed="0.093860"/>
+</kw>
+<kw name="Replace String" owner="String">
+<msg time="2026-06-15T18:11:56.844385" level="INFO">${option_xpath} = xpath=//*[normalize-space(.)='ซอฟต์แวร์ การพัฒนาแอพ']</msg>
+<var>${option_xpath}</var>
+<arg>${DROPDOWN_BUSINESS_TYPE_OPTION}</arg>
+<arg>{VALUE}</arg>
+<arg>${option_text}</arg>
+<doc>Replaces ``search_for`` in the given ``string`` with ``replace_with``.</doc>
+<status status="PASS" start="2026-06-15T18:11:56.842391" elapsed="0.001994"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${option_xpath}</arg>
+<arg>timeout=${DEFAULT_TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T18:11:56.844385" elapsed="0.250118"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-15T18:11:57.095499" level="INFO">Clicking element 'xpath=//*[normalize-space(.)='ซอฟต์แวร์ การพัฒนาแอพ']'.</msg>
+<arg>${option_xpath}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:11:57.094503" elapsed="0.056220"/>
+</kw>
+<arg>${business_type}</arg>
+<doc>เลือก option จาก Custom Dropdown ประเภทธุรกิจ</doc>
+<status status="PASS" start="2026-06-15T18:11:56.747535" elapsed="0.403188"/>
+</kw>
+<arg>'${business_type}' != '${EMPTY}'</arg>
+<arg>Select Business Type</arg>
+<arg>${business_type}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-06-15T18:11:56.745541" elapsed="0.406179"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Select User Count" owner="keywords">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-15T18:11:57.153721" level="INFO">Clicking element 'xpath=//div[contains(@class,'go5-dropdown-input-selection')][.//div[contains(text(),'ผู้ใช้งาน')]]'.</msg>
+<arg>${DROPDOWN_USER_COUNT_TRIGGER}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:11:57.153721" elapsed="0.058102"/>
+</kw>
+<kw name="Replace String" owner="String">
+<msg time="2026-06-15T18:11:57.211823" level="INFO">${option_xpath} = xpath=//*[normalize-space(.)='1-20']</msg>
+<var>${option_xpath}</var>
+<arg>${DROPDOWN_USER_COUNT_OPTION}</arg>
+<arg>{VALUE}</arg>
+<arg>${option_text}</arg>
+<doc>Replaces ``search_for`` in the given ``string`` with ``replace_with``.</doc>
+<status status="PASS" start="2026-06-15T18:11:57.211823" elapsed="0.000000"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${option_xpath}</arg>
+<arg>timeout=${DEFAULT_TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T18:11:57.211823" elapsed="0.017526"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-15T18:11:57.230347" level="INFO">Clicking element 'xpath=//*[normalize-space(.)='1-20']'.</msg>
+<arg>${option_xpath}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:11:57.230347" elapsed="0.063426"/>
+</kw>
+<arg>${user_count}</arg>
+<doc>เลือก option จาก Custom Dropdown ผู้ใช้งาน</doc>
+<status status="PASS" start="2026-06-15T18:11:57.152718" elapsed="0.141055"/>
+</kw>
+<arg>'${user_count}' != '${EMPTY}'</arg>
+<arg>Select User Count</arg>
+<arg>${user_count}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-06-15T18:11:57.151720" elapsed="0.142053"/>
+</kw>
+<kw name="Enter Email" owner="keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${INPUT_EMAIL}</arg>
+<arg>timeout=${DEFAULT_TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T18:11:57.295518" elapsed="0.012960"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${INPUT_EMAIL}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:11:57.308478" elapsed="0.017952"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T18:11:57.326430" level="INFO">Typing text 'autotest_GSJdZ7WD@gmail.com' into text field 'css=[data-testid="input_textfield_input_registration_email"]'.</msg>
+<arg>${INPUT_EMAIL}</arg>
+<arg>${email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:11:57.326430" elapsed="0.084018"/>
+</kw>
+<arg>${email}</arg>
+<doc>กรอก Email</doc>
+<status status="PASS" start="2026-06-15T18:11:57.293773" elapsed="0.116675"/>
+</kw>
+<kw name="Enter First Name" owner="keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${INPUT_FIRSTNAME}</arg>
+<arg>timeout=${DEFAULT_TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T18:11:57.411746" elapsed="0.143657"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${INPUT_FIRSTNAME}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:11:57.555403" elapsed="0.017719"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T18:11:57.574120" level="INFO">Typing text 'สมชาย' into text field 'css=[data-testid="input_textfield_input_register_first_name"]'.</msg>
+<arg>${INPUT_FIRSTNAME}</arg>
+<arg>${name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:11:57.573122" elapsed="0.062095"/>
+</kw>
+<arg>${firstname}</arg>
+<doc>กรอกชื่อจริง</doc>
+<status status="PASS" start="2026-06-15T18:11:57.410448" elapsed="0.224769"/>
+</kw>
+<kw name="Enter Last Name" owner="keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${INPUT_LASTNAME}</arg>
+<arg>timeout=${DEFAULT_TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T18:11:57.636214" elapsed="0.010971"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${INPUT_LASTNAME}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:11:57.647185" elapsed="0.016526"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T18:11:57.664709" level="INFO">Typing text 'ใจดี' into text field 'css=[data-testid="input_textfield_input_register_last_name"]'.</msg>
+<arg>${INPUT_LASTNAME}</arg>
+<arg>${name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:11:57.664709" elapsed="0.060999"/>
+</kw>
+<arg>${lastname}</arg>
+<doc>กรอกนามสกุล</doc>
+<status status="PASS" start="2026-06-15T18:11:57.635217" elapsed="0.090491"/>
+</kw>
+<kw name="Enter Phone" owner="keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${INPUT_PHONE}</arg>
+<arg>timeout=${DEFAULT_TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T18:11:57.726704" elapsed="0.010993"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${INPUT_PHONE}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:11:57.737697" elapsed="0.016957"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T18:11:57.754654" level="INFO">Typing text '0967690708' into text field 'id=phone'.</msg>
+<arg>${INPUT_PHONE}</arg>
+<arg>${phone}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:11:57.754654" elapsed="0.078837"/>
+</kw>
+<arg>${phone}</arg>
+<doc>กรอกเบอร์โทรศัพท์</doc>
+<status status="PASS" start="2026-06-15T18:11:57.725708" elapsed="0.107783"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<arg>'${promo}' != '${EMPTY}'</arg>
+<arg>Enter And Apply Promo Code</arg>
+<arg>${promo}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-06-15T18:11:57.833491" elapsed="0.001995"/>
+</kw>
+<kw name="Accept Terms And Conditions" owner="keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${CHECKBOX_TERMS}</arg>
+<arg>timeout=${DEFAULT_TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T18:11:57.836483" elapsed="0.010971"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Checkbox Should Be Selected" owner="SeleniumLibrary">
+<msg time="2026-06-15T18:11:57.848451" level="INFO">Verifying checkbox 'css=[data-testid="input_checkbox_registration_checkbox"]' is selected.</msg>
+<msg time="2026-06-15T18:11:57.966182" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-52.png"&gt;&lt;img src="selenium-screenshot-52.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-06-15T18:11:57.966182" level="FAIL">Checkbox 'css=[data-testid="input_checkbox_registration_checkbox"]' should have been selected but was not.</msg>
+<arg>${CHECKBOX_TERMS}</arg>
+<doc>Verifies checkbox ``locator`` is selected/checked.</doc>
+<status status="FAIL" start="2026-06-15T18:11:57.848451" elapsed="0.118728">Checkbox 'css=[data-testid="input_checkbox_registration_checkbox"]' should have been selected but was not.</status>
+</kw>
+<msg time="2026-06-15T18:11:57.967179" level="INFO">${is_selected} = False</msg>
+<var>${is_selected}</var>
+<arg>Checkbox Should Be Selected</arg>
+<arg>${CHECKBOX_TERMS}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-06-15T18:11:57.847454" elapsed="0.119725"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-15T18:11:57.968177" level="INFO">Clicking element 'css=[data-testid="input_checkbox_registration_checkbox"]'.</msg>
+<arg>${CHECKBOX_TERMS}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:11:57.968177" elapsed="0.072094"/>
+</kw>
+<arg>not ${is_selected}</arg>
+<arg>Click Element</arg>
+<arg>${CHECKBOX_TERMS}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-06-15T18:11:57.967179" elapsed="0.073092"/>
+</kw>
+<doc>คลิก Checkbox ยอมรับเงื่อนไข</doc>
+<status status="PASS" start="2026-06-15T18:11:57.835486" elapsed="0.205782"/>
+</kw>
+<arg>company=${company}</arg>
+<arg>business_type=ซอฟต์แวร์ การพัฒนาแอพ</arg>
+<arg>user_count=1-20</arg>
+<arg>email=${email}</arg>
+<arg>firstname=${FIRST_NAME}</arg>
+<arg>lastname=${LAST_NAME}</arg>
+<arg>phone=${PHONE}</arg>
+<arg>promo=${EMPTY}</arg>
+<doc>กรอก Registration Form ทั้งหมดในขั้นตอนเดียว
+- ใช้ค่า default จาก variables.robot
+- ส่ง promo=FREE15DAY ถ้าอยากใช้ promo
+- ส่ง use_non_registered=False ถ้าอยากใช้บริษัทจดทะเบียน</doc>
+<status status="PASS" start="2026-06-15T18:11:56.481940" elapsed="1.559328"/>
+</kw>
+<kw name="Submit And Expect OTP Screen" owner="keywords">
+<kw name="Submit Registration Form" owner="keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${BTN_SUBMIT}</arg>
+<arg>timeout=${DEFAULT_TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T18:11:58.042267" elapsed="0.074500"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-15T18:11:58.117762" level="INFO">Clicking element 'css=[data-testid="button_submit_registration_try_for_free"]'.</msg>
+<arg>${BTN_SUBMIT}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:11:58.116767" elapsed="0.062942"/>
+</kw>
+<doc>คลิกปุ่ม Submit และรอ response</doc>
+<status status="PASS" start="2026-06-15T18:11:58.042267" elapsed="0.137442"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${OTP_INPUT_0}</arg>
+<arg>timeout=${OTP_WAIT_TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T18:11:58.180707" elapsed="0.880986"/>
+</kw>
+<doc>Submit form แล้ว assert ว่าไปถึงหน้า OTP</doc>
+<status status="PASS" start="2026-06-15T18:11:58.041268" elapsed="1.021421"/>
+</kw>
+<kw name="Enter And Confirm OTP" owner="keywords">
+<kw name="Enter OTP Code" owner="keywords">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-06-15T18:11:59.063688" level="INFO">${digits} = ['1', '2', '3', '4', '5', '6']</msg>
+<var>${digits}</var>
+<arg>list("${otp}")</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-06-15T18:11:59.063688" elapsed="0.000000"/>
+</kw>
+<kw name="Get Length" owner="BuiltIn">
+<msg time="2026-06-15T18:11:59.064685" level="INFO">Length is 6.</msg>
+<msg time="2026-06-15T18:11:59.064685" level="INFO">${length} = 6</msg>
+<var>${length}</var>
+<arg>${digits}</arg>
+<doc>Returns and logs the length of the given item as an integer.</doc>
+<status status="PASS" start="2026-06-15T18:11:59.063688" elapsed="0.000997"/>
+</kw>
+<kw name="Create List" owner="BuiltIn">
+<msg time="2026-06-15T18:11:59.064685" level="INFO">@{locators} = [ css=[id^="otp_0_"] | css=[id^="otp_1_"] | css=[id^="otp_2_"] | css=[id^="otp_3_"] | css=[id^="otp_4_"] | css=[id^="otp_5_"] ]</msg>
+<var>@{locators}</var>
+<arg>${OTP_INPUT_0}</arg>
+<arg>${OTP_INPUT_1}</arg>
+<arg>${OTP_INPUT_2}</arg>
+<arg>${OTP_INPUT_3}</arg>
+<arg>${OTP_INPUT_4}</arg>
+<arg>${OTP_INPUT_5}</arg>
+<doc>Returns a list containing given items.</doc>
+<status status="PASS" start="2026-06-15T18:11:59.064685" elapsed="0.000000"/>
+</kw>
+<for flavor="IN RANGE">
+<iter>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locators}[${i}]</arg>
+<arg>timeout=${DEFAULT_TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T18:11:59.065681" elapsed="0.017989"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T18:11:59.084663" level="INFO">Typing text '1' into text field 'css=[id^="otp_0_"]'.</msg>
+<arg>${locators}[${i}]</arg>
+<arg>${digits}[${i}]</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:11:59.083670" elapsed="0.104224"/>
+</kw>
+<var name="${i}">0</var>
+<status status="PASS" start="2026-06-15T18:11:59.065681" elapsed="0.123212"/>
+</iter>
+<iter>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locators}[${i}]</arg>
+<arg>timeout=${DEFAULT_TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T18:11:59.188893" elapsed="0.018628"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T18:11:59.208083" level="INFO">Typing text '2' into text field 'css=[id^="otp_1_"]'.</msg>
+<arg>${locators}[${i}]</arg>
+<arg>${digits}[${i}]</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:11:59.208083" elapsed="0.042386"/>
+</kw>
+<var name="${i}">1</var>
+<status status="PASS" start="2026-06-15T18:11:59.188893" elapsed="0.061576"/>
+</iter>
+<iter>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locators}[${i}]</arg>
+<arg>timeout=${DEFAULT_TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T18:11:59.252467" elapsed="0.012961"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T18:11:59.266425" level="INFO">Typing text '3' into text field 'css=[id^="otp_2_"]'.</msg>
+<arg>${locators}[${i}]</arg>
+<arg>${digits}[${i}]</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:11:59.265428" elapsed="0.064304"/>
+</kw>
+<var name="${i}">2</var>
+<status status="PASS" start="2026-06-15T18:11:59.251469" elapsed="0.078263"/>
+</iter>
+<iter>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locators}[${i}]</arg>
+<arg>timeout=${DEFAULT_TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T18:11:59.330269" elapsed="0.022045"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T18:11:59.353314" level="INFO">Typing text '4' into text field 'css=[id^="otp_3_"]'.</msg>
+<arg>${locators}[${i}]</arg>
+<arg>${digits}[${i}]</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:11:59.352314" elapsed="0.049671"/>
+</kw>
+<var name="${i}">3</var>
+<status status="PASS" start="2026-06-15T18:11:59.330269" elapsed="0.072708"/>
+</iter>
+<iter>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locators}[${i}]</arg>
+<arg>timeout=${DEFAULT_TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T18:11:59.402977" elapsed="0.016097"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T18:11:59.420069" level="INFO">Typing text '5' into text field 'css=[id^="otp_4_"]'.</msg>
+<arg>${locators}[${i}]</arg>
+<arg>${digits}[${i}]</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:11:59.419074" elapsed="0.046469"/>
+</kw>
+<var name="${i}">4</var>
+<status status="PASS" start="2026-06-15T18:11:59.402977" elapsed="0.062566"/>
+</iter>
+<iter>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locators}[${i}]</arg>
+<arg>timeout=${DEFAULT_TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T18:11:59.466547" elapsed="0.015018"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T18:11:59.481565" level="INFO">Typing text '6' into text field 'css=[id^="otp_5_"]'.</msg>
+<arg>${locators}[${i}]</arg>
+<arg>${digits}[${i}]</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:11:59.481565" elapsed="0.037135"/>
+</kw>
+<var name="${i}">5</var>
+<status status="PASS" start="2026-06-15T18:11:59.466547" elapsed="0.052153"/>
+</iter>
+<var>${i}</var>
+<value>${length}</value>
+<status status="PASS" start="2026-06-15T18:11:59.065681" elapsed="0.453019"/>
+</for>
+<arg>${otp}</arg>
+<status status="PASS" start="2026-06-15T18:11:59.063688" elapsed="0.455012"/>
+</kw>
+<kw name="Confirm OTP" owner="keywords">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-15T18:11:59.520207" level="INFO">Clicking element 'css=[data-testid="button_button_registration_verify"]'.</msg>
+<arg>${BTN_CONFIRM_OTP}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:11:59.519648" elapsed="0.067608"/>
+</kw>
+<doc>กด ปุ่มยืนยัน OTP</doc>
+<status status="PASS" start="2026-06-15T18:11:59.518700" elapsed="0.068556"/>
+</kw>
+<arg>${OTP}</arg>
+<doc>กรอก OTP และกดยืนยันในขั้นตอนเดียว</doc>
+<status status="PASS" start="2026-06-15T18:11:59.062689" elapsed="0.524567"/>
+</kw>
+<kw name="Verify OTP Accepted" owner="keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${PAGE_SUCCESS_INDICATOR}</arg>
+<arg>timeout=90s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T18:11:59.588272" elapsed="38.895463"/>
+</kw>
+<doc>Assert ว่า OTP ถูกต้อง — หน้าเปลี่ยนหรือ success แสดง</doc>
+<status status="PASS" start="2026-06-15T18:11:59.587256" elapsed="38.896479"/>
+</kw>
+<kw name="Close Test Browser" owner="keywords" type="TEARDOWN">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-06-15T18:12:38.640828" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-53.png"&gt;&lt;img src="selenium-screenshot-53.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-06-15T18:12:38.484732" elapsed="0.156096"/>
+</kw>
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-06-15T18:12:38.640828" elapsed="2.299710"/>
+</kw>
+<doc>ปิด browser หลัง test จบ</doc>
+<status status="PASS" start="2026-06-15T18:12:38.483735" elapsed="2.456803"/>
+</kw>
+<doc>Critical E2E — Register → Submit → OTP → Verify</doc>
+<tag>Critical</tag>
+<tag>E2E</tag>
+<tag>HappyPath</tag>
+<tag>TC-E2E</tag>
+<status status="PASS" start="2026-06-15T18:11:52.239984" elapsed="48.700554"/>
+</test>
+<test id="s1-t2" name="TC-E2E-002 Full Flow สมัครสมาชิกพร้อม Promo Code FREE15DAY" line="50">
+<kw name="Open Empeo Registration" owner="keywords" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-06-15T18:12:40.944533" level="INFO">Opening browser 'chrome' to base url 'https://portal.uat.gofive.co.th/Register/empeo'.</msg>
+<arg>${BASE_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-06-15T18:12:40.943529" elapsed="4.233489"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-06-15T18:12:45.177018" elapsed="0.102119"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${BTN_SUBMIT}</arg>
+<arg>timeout=${DEFAULT_TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-06-15T18:12:45.279137" elapsed="0.015468"/>
+</kw>
+<doc>เปิด browser และไปหน้า Register</doc>
+<status status="PASS" start="2026-06-15T18:12:40.943529" elapsed="4.351076"/>
+</kw>
+<kw name="Generate Random String" owner="String">
+<msg time="2026-06-15T18:12:45.294605" level="INFO">${random} = ignufGcp</msg>
+<var>${random}</var>
+<arg>8</arg>
+<doc>Generates a string with a desired ``length`` from the given ``chars``.</doc>
+<status status="PASS" start="2026-06-15T18:12:45.294605" elapsed="0.000000"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-06-15T18:12:45.295604" level="INFO">${company} = Auto Company ignufGcp</msg>
+<var>${company}</var>
+<arg>Auto Company ${random}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-06-15T18:12:45.295604" elapsed="0.000000"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-06-15T18:12:45.296600" level="INFO">${email} = autotest_ignufGcp@gmail.com</msg>
+<var>${email}</var>
+<arg>autotest_${random}@gmail.com</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-06-15T18:12:45.295604" elapsed="0.000996"/>
+</kw>
+<kw name="Fill Registration Form" owner="keywords">
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Select Non Registered Company" owner="keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${RADIO_NON_REGISTERED}</arg>
+<arg>timeout=${DEFAULT_TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T18:12:45.298594" elapsed="0.018950"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-15T18:12:45.317544" level="INFO">Clicking element 'xpath=//input[@type='radio' and @value='false']'.</msg>
+<arg>${RADIO_NON_REGISTERED}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:12:45.317544" elapsed="0.093751"/>
+</kw>
+<doc>คลิก Radio "อื่นๆ"</doc>
+<status status="PASS" start="2026-06-15T18:12:45.297597" elapsed="0.114694"/>
+</kw>
+<arg>${use_non_registered}</arg>
+<arg>Select Non Registered Company</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-06-15T18:12:45.297597" elapsed="0.114694"/>
+</kw>
+<kw name="Enter Company Name" owner="keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${INPUT_COMPANY}</arg>
+<arg>timeout=${DEFAULT_TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T18:12:45.412291" elapsed="0.012984"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${INPUT_COMPANY}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:12:45.425275" elapsed="0.023937"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T18:12:45.449212" level="INFO">Typing text 'Auto Company ignufGcp' into text field 'css=[data-testid="input_textfield_input_register_company_name"]'.</msg>
+<arg>${INPUT_COMPANY}</arg>
+<arg>${company}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:12:45.449212" elapsed="0.100074"/>
+</kw>
+<arg>${company}</arg>
+<doc>กรอกชื่อบริษัท / เลขภาษี</doc>
+<status status="PASS" start="2026-06-15T18:12:45.412291" elapsed="0.136995"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Select Business Type" owner="keywords">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-15T18:12:45.551930" level="INFO">Clicking element 'xpath=//div[contains(@class,'go5-dropdown-input-selection')][.//div[contains(text(),'ประเภทธุรกิจ')]]'.</msg>
+<arg>${DROPDOWN_BUSINESS_TYPE_TRIGGER}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:12:45.551930" elapsed="0.085882"/>
+</kw>
+<kw name="Replace String" owner="String">
+<msg time="2026-06-15T18:12:45.637812" level="INFO">${option_xpath} = xpath=//*[normalize-space(.)='ซอฟต์แวร์ การพัฒนาแอพ']</msg>
+<var>${option_xpath}</var>
+<arg>${DROPDOWN_BUSINESS_TYPE_OPTION}</arg>
+<arg>{VALUE}</arg>
+<arg>${option_text}</arg>
+<doc>Replaces ``search_for`` in the given ``string`` with ``replace_with``.</doc>
+<status status="PASS" start="2026-06-15T18:12:45.637812" elapsed="0.000000"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${option_xpath}</arg>
+<arg>timeout=${DEFAULT_TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T18:12:45.638809" elapsed="0.022402"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-15T18:12:45.661211" level="INFO">Clicking element 'xpath=//*[normalize-space(.)='ซอฟต์แวร์ การพัฒนาแอพ']'.</msg>
+<arg>${option_xpath}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:12:45.661211" elapsed="0.071186"/>
+</kw>
+<arg>${business_type}</arg>
+<doc>เลือก option จาก Custom Dropdown ประเภทธุรกิจ</doc>
+<status status="PASS" start="2026-06-15T18:12:45.550939" elapsed="0.181458"/>
+</kw>
+<arg>'${business_type}' != '${EMPTY}'</arg>
+<arg>Select Business Type</arg>
+<arg>${business_type}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-06-15T18:12:45.549286" elapsed="0.183111"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Select User Count" owner="keywords">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-15T18:12:45.734370" level="INFO">Clicking element 'xpath=//div[contains(@class,'go5-dropdown-input-selection')][.//div[contains(text(),'ผู้ใช้งาน')]]'.</msg>
+<arg>${DROPDOWN_USER_COUNT_TRIGGER}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:12:45.734370" elapsed="0.065522"/>
+</kw>
+<kw name="Replace String" owner="String">
+<msg time="2026-06-15T18:12:45.800895" level="INFO">${option_xpath} = xpath=//*[normalize-space(.)='1-20']</msg>
+<var>${option_xpath}</var>
+<arg>${DROPDOWN_USER_COUNT_OPTION}</arg>
+<arg>{VALUE}</arg>
+<arg>${option_text}</arg>
+<doc>Replaces ``search_for`` in the given ``string`` with ``replace_with``.</doc>
+<status status="PASS" start="2026-06-15T18:12:45.800895" elapsed="0.000000"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${option_xpath}</arg>
+<arg>timeout=${DEFAULT_TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T18:12:45.800895" elapsed="0.236882"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-15T18:12:46.038774" level="INFO">Clicking element 'xpath=//*[normalize-space(.)='1-20']'.</msg>
+<arg>${option_xpath}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:12:46.038774" elapsed="0.050926"/>
+</kw>
+<arg>${user_count}</arg>
+<doc>เลือก option จาก Custom Dropdown ผู้ใช้งาน</doc>
+<status status="PASS" start="2026-06-15T18:12:45.734370" elapsed="0.355330"/>
+</kw>
+<arg>'${user_count}' != '${EMPTY}'</arg>
+<arg>Select User Count</arg>
+<arg>${user_count}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-06-15T18:12:45.732397" elapsed="0.357303"/>
+</kw>
+<kw name="Enter Email" owner="keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${INPUT_EMAIL}</arg>
+<arg>timeout=${DEFAULT_TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T18:12:46.089700" elapsed="0.012258"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${INPUT_EMAIL}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:12:46.101958" elapsed="0.018006"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T18:12:46.120959" level="INFO">Typing text 'autotest_ignufGcp@gmail.com' into text field 'css=[data-testid="input_textfield_input_registration_email"]'.</msg>
+<arg>${INPUT_EMAIL}</arg>
+<arg>${email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:12:46.120959" elapsed="0.088415"/>
+</kw>
+<arg>${email}</arg>
+<doc>กรอก Email</doc>
+<status status="PASS" start="2026-06-15T18:12:46.089700" elapsed="0.119674"/>
+</kw>
+<kw name="Enter First Name" owner="keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${INPUT_FIRSTNAME}</arg>
+<arg>timeout=${DEFAULT_TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T18:12:46.210370" elapsed="0.163890"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${INPUT_FIRSTNAME}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:12:46.374260" elapsed="0.026109"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T18:12:46.401341" level="INFO">Typing text 'สมชาย' into text field 'css=[data-testid="input_textfield_input_register_first_name"]'.</msg>
+<arg>${INPUT_FIRSTNAME}</arg>
+<arg>${name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:12:46.400369" elapsed="0.065743"/>
+</kw>
+<arg>${firstname}</arg>
+<doc>กรอกชื่อจริง</doc>
+<status status="PASS" start="2026-06-15T18:12:46.209374" elapsed="0.257735"/>
+</kw>
+<kw name="Enter Last Name" owner="keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${INPUT_LASTNAME}</arg>
+<arg>timeout=${DEFAULT_TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T18:12:46.468106" elapsed="0.012039"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${INPUT_LASTNAME}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:12:46.480145" elapsed="0.023965"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T18:12:46.504110" level="INFO">Typing text 'ใจดี' into text field 'css=[data-testid="input_textfield_input_register_last_name"]'.</msg>
+<arg>${INPUT_LASTNAME}</arg>
+<arg>${name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:12:46.504110" elapsed="0.061176"/>
+</kw>
+<arg>${lastname}</arg>
+<doc>กรอกนามสกุล</doc>
+<status status="PASS" start="2026-06-15T18:12:46.467109" elapsed="0.098177"/>
+</kw>
+<kw name="Enter Phone" owner="keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${INPUT_PHONE}</arg>
+<arg>timeout=${DEFAULT_TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T18:12:46.566282" elapsed="0.015958"/>
+</kw>
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${INPUT_PHONE}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:12:46.582240" elapsed="0.016955"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T18:12:46.600192" level="INFO">Typing text '0967690708' into text field 'id=phone'.</msg>
+<arg>${INPUT_PHONE}</arg>
+<arg>${phone}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:12:46.599195" elapsed="0.087544"/>
+</kw>
+<arg>${phone}</arg>
+<doc>กรอกเบอร์โทรศัพท์</doc>
+<status status="PASS" start="2026-06-15T18:12:46.566282" elapsed="0.121455"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Enter And Apply Promo Code" owner="keywords">
+<kw name="Open Promo Code Section" owner="keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${BTN_SHOW_PROMO}</arg>
+<arg>timeout=${DEFAULT_TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T18:12:46.689741" elapsed="0.012517"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-15T18:12:46.703249" level="INFO">Clicking element 'css=span.btn-light-noborder.ms-2.go5-color-primary.got-coupon'.</msg>
+<arg>${BTN_SHOW_PROMO}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:12:46.703249" elapsed="0.060848"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${INPUT_PROMO}</arg>
+<arg>timeout=${DEFAULT_TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T18:12:46.765097" elapsed="0.018466"/>
+</kw>
+<doc>กดปุ่ม "ใช้ส่วนลด" เพื่อเปิดช่องกรอก Promo Code</doc>
+<status status="PASS" start="2026-06-15T18:12:46.688732" elapsed="0.094831"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T18:12:46.783563" level="INFO">Typing text 'FREE15DAY' into text field 'css=[data-testid="input_text_registration_coupon_code"]'.</msg>
+<arg>${INPUT_PROMO}</arg>
+<arg>${promo}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:12:46.783563" elapsed="0.055367"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-15T18:12:46.839927" level="INFO">Clicking element 'css=p[data-testid="input_button_registration_btn_apply"]'.</msg>
+<arg>${BTN_APPLY_PROMO}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:12:46.838930" elapsed="0.118336"/>
+</kw>
+<arg>${promo}</arg>
+<doc>เปิด section, กรอก Promo Code และกด Apply</doc>
+<status status="PASS" start="2026-06-15T18:12:46.688732" elapsed="0.268534"/>
+</kw>
+<arg>'${promo}' != '${EMPTY}'</arg>
+<arg>Enter And Apply Promo Code</arg>
+<arg>${promo}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-06-15T18:12:46.687737" elapsed="0.269529"/>
+</kw>
+<kw name="Accept Terms And Conditions" owner="keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${CHECKBOX_TERMS}</arg>
+<arg>timeout=${DEFAULT_TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T18:12:46.958264" elapsed="0.011797"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Checkbox Should Be Selected" owner="SeleniumLibrary">
+<msg time="2026-06-15T18:12:46.971052" level="INFO">Verifying checkbox 'css=[data-testid="input_checkbox_registration_checkbox"]' is selected.</msg>
+<msg time="2026-06-15T18:12:47.082360" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-54.png"&gt;&lt;img src="selenium-screenshot-54.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-06-15T18:12:47.082360" level="FAIL">Checkbox 'css=[data-testid="input_checkbox_registration_checkbox"]' should have been selected but was not.</msg>
+<arg>${CHECKBOX_TERMS}</arg>
+<doc>Verifies checkbox ``locator`` is selected/checked.</doc>
+<status status="FAIL" start="2026-06-15T18:12:46.971052" elapsed="0.111308">Checkbox 'css=[data-testid="input_checkbox_registration_checkbox"]' should have been selected but was not.</status>
+</kw>
+<msg time="2026-06-15T18:12:47.083355" level="INFO">${is_selected} = False</msg>
+<var>${is_selected}</var>
+<arg>Checkbox Should Be Selected</arg>
+<arg>${CHECKBOX_TERMS}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-06-15T18:12:46.970061" elapsed="0.113294"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-15T18:12:47.084353" level="INFO">Clicking element 'css=[data-testid="input_checkbox_registration_checkbox"]'.</msg>
+<arg>${CHECKBOX_TERMS}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:12:47.083355" elapsed="0.059373"/>
+</kw>
+<arg>not ${is_selected}</arg>
+<arg>Click Element</arg>
+<arg>${CHECKBOX_TERMS}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2026-06-15T18:12:47.083355" elapsed="0.059373"/>
+</kw>
+<doc>คลิก Checkbox ยอมรับเงื่อนไข</doc>
+<status status="PASS" start="2026-06-15T18:12:46.958264" elapsed="0.184464"/>
+</kw>
+<arg>company=${company}</arg>
+<arg>business_type=ซอฟต์แวร์ การพัฒนาแอพ</arg>
+<arg>user_count=1-20</arg>
+<arg>email=${email}</arg>
+<arg>firstname=${FIRST_NAME}</arg>
+<arg>lastname=${LAST_NAME}</arg>
+<arg>phone=${PHONE}</arg>
+<arg>promo=${PROMO_CODE}</arg>
+<doc>กรอก Registration Form ทั้งหมดในขั้นตอนเดียว
+- ใช้ค่า default จาก variables.robot
+- ส่ง promo=FREE15DAY ถ้าอยากใช้ promo
+- ส่ง use_non_registered=False ถ้าอยากใช้บริษัทจดทะเบียน</doc>
+<status status="PASS" start="2026-06-15T18:12:45.296600" elapsed="1.846128"/>
+</kw>
+<kw name="Verify Promo Code Accepted" owner="keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${MSG_PROMO_SUCCESS}</arg>
+<arg>timeout=${DEFAULT_TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T18:12:47.144750" elapsed="0.017923"/>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-06-15T18:12:47.175638" level="INFO">Element 'xpath=//*[contains(@class,'success') or contains(@class,'valid') or contains(@class,'green')]' is displayed.</msg>
+<arg>${MSG_PROMO_SUCCESS}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T18:12:47.162673" elapsed="0.012965"/>
+</kw>
+<doc>Assert ว่า Promo Code ถูกต้องและระบบแสดง success</doc>
+<status status="PASS" start="2026-06-15T18:12:47.143724" elapsed="0.031914"/>
+</kw>
+<kw name="Submit And Expect OTP Screen" owner="keywords">
+<kw name="Submit Registration Form" owner="keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${BTN_SUBMIT}</arg>
+<arg>timeout=${DEFAULT_TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T18:12:47.176635" elapsed="0.013965"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-15T18:12:47.190600" level="INFO">Clicking element 'css=[data-testid="button_submit_registration_try_for_free"]'.</msg>
+<arg>${BTN_SUBMIT}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:12:47.190600" elapsed="0.057844"/>
+</kw>
+<doc>คลิกปุ่ม Submit และรอ response</doc>
+<status status="PASS" start="2026-06-15T18:12:47.176635" elapsed="0.071809"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${OTP_INPUT_0}</arg>
+<arg>timeout=${OTP_WAIT_TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T18:12:47.248444" elapsed="0.881222"/>
+</kw>
+<doc>Submit form แล้ว assert ว่าไปถึงหน้า OTP</doc>
+<status status="PASS" start="2026-06-15T18:12:47.175638" elapsed="0.954028"/>
+</kw>
+<kw name="Enter And Confirm OTP" owner="keywords">
+<kw name="Enter OTP Code" owner="keywords">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-06-15T18:12:48.130737" level="INFO">${digits} = ['1', '2', '3', '4', '5', '6']</msg>
+<var>${digits}</var>
+<arg>list("${otp}")</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-06-15T18:12:48.130737" elapsed="0.000000"/>
+</kw>
+<kw name="Get Length" owner="BuiltIn">
+<msg time="2026-06-15T18:12:48.131733" level="INFO">Length is 6.</msg>
+<msg time="2026-06-15T18:12:48.131733" level="INFO">${length} = 6</msg>
+<var>${length}</var>
+<arg>${digits}</arg>
+<doc>Returns and logs the length of the given item as an integer.</doc>
+<status status="PASS" start="2026-06-15T18:12:48.131733" elapsed="0.000000"/>
+</kw>
+<kw name="Create List" owner="BuiltIn">
+<msg time="2026-06-15T18:12:48.132730" level="INFO">@{locators} = [ css=[id^="otp_0_"] | css=[id^="otp_1_"] | css=[id^="otp_2_"] | css=[id^="otp_3_"] | css=[id^="otp_4_"] | css=[id^="otp_5_"] ]</msg>
+<var>@{locators}</var>
+<arg>${OTP_INPUT_0}</arg>
+<arg>${OTP_INPUT_1}</arg>
+<arg>${OTP_INPUT_2}</arg>
+<arg>${OTP_INPUT_3}</arg>
+<arg>${OTP_INPUT_4}</arg>
+<arg>${OTP_INPUT_5}</arg>
+<doc>Returns a list containing given items.</doc>
+<status status="PASS" start="2026-06-15T18:12:48.131733" elapsed="0.000997"/>
+</kw>
+<for flavor="IN RANGE">
+<iter>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locators}[${i}]</arg>
+<arg>timeout=${DEFAULT_TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T18:12:48.132730" elapsed="0.009497"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T18:12:48.143223" level="INFO">Typing text '1' into text field 'css=[id^="otp_0_"]'.</msg>
+<arg>${locators}[${i}]</arg>
+<arg>${digits}[${i}]</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:12:48.142227" elapsed="0.109171"/>
+</kw>
+<var name="${i}">0</var>
+<status status="PASS" start="2026-06-15T18:12:48.132730" elapsed="0.118668"/>
+</iter>
+<iter>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locators}[${i}]</arg>
+<arg>timeout=${DEFAULT_TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T18:12:48.251398" elapsed="0.016927"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T18:12:48.269324" level="INFO">Typing text '2' into text field 'css=[id^="otp_1_"]'.</msg>
+<arg>${locators}[${i}]</arg>
+<arg>${digits}[${i}]</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:12:48.269324" elapsed="0.057513"/>
+</kw>
+<var name="${i}">1</var>
+<status status="PASS" start="2026-06-15T18:12:48.251398" elapsed="0.075439"/>
+</iter>
+<iter>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locators}[${i}]</arg>
+<arg>timeout=${DEFAULT_TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T18:12:48.328838" elapsed="0.015572"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T18:12:48.344410" level="INFO">Typing text '3' into text field 'css=[id^="otp_2_"]'.</msg>
+<arg>${locators}[${i}]</arg>
+<arg>${digits}[${i}]</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:12:48.344410" elapsed="0.041908"/>
+</kw>
+<var name="${i}">2</var>
+<status status="PASS" start="2026-06-15T18:12:48.327835" elapsed="0.058483"/>
+</iter>
+<iter>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locators}[${i}]</arg>
+<arg>timeout=${DEFAULT_TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T18:12:48.386318" elapsed="0.012679"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T18:12:48.398997" level="INFO">Typing text '4' into text field 'css=[id^="otp_3_"]'.</msg>
+<arg>${locators}[${i}]</arg>
+<arg>${digits}[${i}]</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:12:48.398997" elapsed="0.042402"/>
+</kw>
+<var name="${i}">3</var>
+<status status="PASS" start="2026-06-15T18:12:48.386318" elapsed="0.055081"/>
+</iter>
+<iter>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locators}[${i}]</arg>
+<arg>timeout=${DEFAULT_TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T18:12:48.441399" elapsed="0.012322"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T18:12:48.454718" level="INFO">Typing text '5' into text field 'css=[id^="otp_4_"]'.</msg>
+<arg>${locators}[${i}]</arg>
+<arg>${digits}[${i}]</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:12:48.454718" elapsed="0.040891"/>
+</kw>
+<var name="${i}">4</var>
+<status status="PASS" start="2026-06-15T18:12:48.441399" elapsed="0.054210"/>
+</iter>
+<iter>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${locators}[${i}]</arg>
+<arg>timeout=${DEFAULT_TIMEOUT}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T18:12:48.495609" elapsed="0.011614"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-06-15T18:12:48.507223" level="INFO">Typing text '6' into text field 'css=[id^="otp_5_"]'.</msg>
+<arg>${locators}[${i}]</arg>
+<arg>${digits}[${i}]</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:12:48.507223" elapsed="0.035529"/>
+</kw>
+<var name="${i}">5</var>
+<status status="PASS" start="2026-06-15T18:12:48.495609" elapsed="0.047143"/>
+</iter>
+<var>${i}</var>
+<value>${length}</value>
+<status status="PASS" start="2026-06-15T18:12:48.132730" elapsed="0.410022"/>
+</for>
+<arg>${otp}</arg>
+<status status="PASS" start="2026-06-15T18:12:48.130737" elapsed="0.412015"/>
+</kw>
+<kw name="Confirm OTP" owner="keywords">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-06-15T18:12:48.543749" level="INFO">Clicking element 'css=[data-testid="button_button_registration_verify"]'.</msg>
+<arg>${BTN_CONFIRM_OTP}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-06-15T18:12:48.543749" elapsed="0.064344"/>
+</kw>
+<doc>กด ปุ่มยืนยัน OTP</doc>
+<status status="PASS" start="2026-06-15T18:12:48.543749" elapsed="0.064344"/>
+</kw>
+<arg>${OTP}</arg>
+<doc>กรอก OTP และกดยืนยันในขั้นตอนเดียว</doc>
+<status status="PASS" start="2026-06-15T18:12:48.129666" elapsed="0.478427"/>
+</kw>
+<kw name="Verify OTP Accepted" owner="keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${PAGE_SUCCESS_INDICATOR}</arg>
+<arg>timeout=90s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-06-15T18:12:48.608991" elapsed="67.347687"/>
+</kw>
+<doc>Assert ว่า OTP ถูกต้อง — หน้าเปลี่ยนหรือ success แสดง</doc>
+<status status="PASS" start="2026-06-15T18:12:48.608991" elapsed="67.347687"/>
+</kw>
+<kw name="Close Test Browser" owner="keywords" type="TEARDOWN">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-06-15T18:13:56.024988" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-55.png"&gt;&lt;img src="selenium-screenshot-55.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-06-15T18:13:55.957674" elapsed="0.067314"/>
+</kw>
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-06-15T18:13:56.024988" elapsed="2.297638"/>
+</kw>
+<doc>ปิด browser หลัง test จบ</doc>
+<status status="PASS" start="2026-06-15T18:13:55.957674" elapsed="2.364952"/>
+</kw>
+<doc>Critical E2E — Register + Promo → Submit → OTP → Verify</doc>
+<tag>Critical</tag>
+<tag>E2E</tag>
+<tag>HappyPath</tag>
+<tag>TC-E2E</tag>
+<status status="PASS" start="2026-06-15T18:12:40.941534" elapsed="77.381092"/>
+</test>
+<doc>TC-E2E — End-to-End Happy Path (2 test cases)
+ครอบคลุม Full Registration → OTP flow</doc>
+<status status="PASS" start="2026-06-15T18:11:51.868811" elapsed="126.454813"/>
+</suite>
+<statistics>
+<total>
+<stat pass="2" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="2" fail="0" skip="0">Critical</stat>
+<stat pass="2" fail="0" skip="0">E2E</stat>
+<stat pass="2" fail="0" skip="0">HappyPath</stat>
+<stat pass="2" fail="0" skip="0">TC-E2E</stat>
+</tag>
+<suite>
+<stat name="04 TC E2E End To End" id="s1" pass="2" fail="0" skip="0">04 TC E2E End To End</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
